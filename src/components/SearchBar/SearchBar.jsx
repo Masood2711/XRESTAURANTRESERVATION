@@ -129,7 +129,7 @@ function SearchBar() {
         className={`search-field custom-dropdown ${!selectedState ? "disabled-dropdown" : ""}`}
         id="city"
         onClick={() => {
-          if (selectedState && !loadingCities) {
+          if (selectedState) {
             setCityOpen(!cityOpen);
           }
         }}
@@ -148,20 +148,27 @@ function SearchBar() {
 
         {cityOpen && (
           <ul className="dropdown-options">
-            {cities.map((city) => (
-              <li
-                key={city}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  setSelectedCity(city);
-                  setCityOpen(false);
-                }}
-              >
-                {city}
-              </li>
-            ))}
+            {loadingCities && <li>Loading cities...</li>}
+
+            {!loadingCities &&
+              cities.map((city) => (
+                <li
+                  key={city}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setSelectedCity(city);
+                    setCityOpen(false);
+                  }}
+                >
+                  {city}
+                </li>
+              ))}
+
+            {!loadingCities && cities.length === 0 && (
+              <li>No cities available</li>
+            )}
           </ul>
-        )}
+      )}
       </div>
 
       <button type="submit" id="searchBtn">
