@@ -13,16 +13,17 @@ function SearchBar() {
   const [selectedState, setSelectedState] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
 
+  const [stateOpen, setStateOpen] = useState(false);
+  const [cityOpen, setCityOpen] = useState(false);
+
   const [loadingStates, setLoadingStates] = useState(false);
   const [loadingCities, setLoadingCities] = useState(false);
   const [error, setError] = useState("");
 
-  // Fetch all states when the component loads
   useEffect(() => {
     const fetchStates = async () => {
       try {
         setLoadingStates(true);
-
         const response = await fetch(`${API_URL}/states`);
 
         if (!response.ok) {
@@ -41,7 +42,6 @@ function SearchBar() {
     fetchStates();
   }, []);
 
-  // Fetch cities whenever the selected state changes
   useEffect(() => {
     if (!selectedState) {
       setCities([]);
@@ -76,7 +76,6 @@ function SearchBar() {
     fetchCities();
   }, [selectedState]);
 
-  // Handle restaurant search
   const handleSearch = (event) => {
     event.preventDefault();
 
@@ -95,45 +94,74 @@ function SearchBar() {
 
   return (
     <form className="search-box" onSubmit={handleSearch}>
-      <div className="search-field" id="state">
-        <label htmlFor="state-select">Select State</label>
+      <div
+        className="search-field custom-dropdown"
+        id="state"
+        onClick={() => setStateOpen(!stateOpen)}
+      >
+        <label>Select State</label>
 
-        <select
-          id="state-select"
-          value={selectedState}
-          onChange={(event) => setSelectedState(event.target.value)}
-        >
-          <option value="">
-            {loadingStates ? "Loading states..." : "Choose a state"}
-          </option>
+        <div className="dropdown-selected">
+          {selectedState || (loadingStates ? "Loading states..." : "Choose a state")}
+          <span>▾</span>
+        </div>
 
-          {states.map((state) => (
-            <option key={state} value={state}>
-              {state}
-            </option>
-          ))}
-        </select>
+        {stateOpen && (
+          <ul className="dropdown-options">
+            {states.map((state) => (
+              <li
+                key={state}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setSelectedState(state);
+                  setStateOpen(false);
+                  setCityOpen(false);
+                }}
+              >
+                {state}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      <div className="search-field" id="city">
-        <label htmlFor="city-select">Select City</label>
+      <div
+        className={`search-field custom-dropdown ${!selectedState ? "disabled-dropdown" : ""}`}
+        id="city"
+        onClick={() => {
+          if (selectedState && !loadingCities) {
+            setCityOpen(!cityOpen);
+          }
+        }}
+      >
+        <label>Select City</label>
 
-        <select
-          id="city-select"
-          value={selectedCity}
-          onChange={(event) => setSelectedCity(event.target.value)}
-          disabled={!selectedState || loadingCities}
-        >
-          <option value="">
-            {loadingCities ? "Loading cities..." : "Choose a city"}
-          </option>
+        <div className="dropdown-selected">
+          {selectedCity ||
+            (loadingCities
+              ? "Loading cities..."
+              : selectedState
+              ? "Choose a city"
+              : "Select a state first")}
+          <span>▾</span>
+        </div>
 
-          {cities.map((city) => (
-            <option key={city} value={city}>
-              {city}
-            </option>
-          ))}
-        </select>
+        {cityOpen && (
+          <ul className="dropdown-options">
+            {cities.map((city) => (
+              <li
+                key={city}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setSelectedCity(city);
+                  setCityOpen(false);
+                }}
+              >
+                {city}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <button type="submit" id="searchBtn">

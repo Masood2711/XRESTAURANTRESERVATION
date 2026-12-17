@@ -184,3 +184,59 @@
     }
   }
   
+
+
+/* Custom State and City Dropdown */
+
+.custom-dropdown {
+  position: relative;
+  cursor: pointer;
+}
+
+.dropdown-selected {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+}
+
+.dropdown-selected span {
+  color: #777;
+}
+
+.dropdown-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.dropdown-options li {
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.dropdown-options li:hover {
+  background: #fff2e9;
+  color: #e76f35;
+}
+
+.disabled-dropdown {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
